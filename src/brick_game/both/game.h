@@ -1,0 +1,39 @@
+#ifndef GAME_H_
+#define GAME_H_
+
+#include <stdbool.h>
+
+typedef enum UserAction_t {
+  Start,
+  Pause,
+  Terminate,
+  Left,
+  Right,
+  Up,
+  Down,
+  Action
+} UserAction_t;
+
+typedef struct GameInfo_t {
+  int** field;
+  int** next;
+  int score;
+  int high_score;
+  int level;
+  int speed;
+  int pause;
+} GameInfo_t;
+
+#ifdef __cplusplus
+extern "C" {
+
+#endif
+
+void userInput(UserAction_t action, bool hold);
+GameInfo_t updateCurrentState();
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
